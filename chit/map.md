@@ -8,3 +8,4 @@
 - `tests/` covers configuration, storage, Wyoming and the Home Assistant provider. `packaging/` checks the built image and offline restart.
 - `.github/project.yml` and workflow callers connect builds, checks, release and recovery to the shared GitHub workflows. Renovate inherits the central policy.
 - `docs/errors.md` lists service errors.
+- `docs/performance.md` records the Home Assistant test procedure, timing boundaries and memory measurements.
