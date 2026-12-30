@@ -1,0 +1,32 @@
+name: Trivy
+run-name: Trivy ${{ inputs.premerge && 'pre-merge' || 'scan' }} ${{ inputs.source_sha || github.sha }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_sha:
+        description: Exact checkout SHA
+        type: string
+        required: true
+      premerge:
+        description: Enforce the stable release gate against the current dev head
+        type: boolean
+        default: true
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  trivy:
+    uses: yrmuq/.github/.github/workflows/trivy.yml@main
+    with:
+      source_sha: ${{ inputs.source_sha || github.sha }}
+      premerge: ${{ inputs.premerge || false }}
+  images:
+    uses: yrmuq/.github/.github/workflows/oci.yml@main
+    with:
+      mode: ${{ inputs.premerge && 'premerge' || 'report' }}
+      source: ${{ inputs.source_sha || github.sha }}
+      revision: main
+      version: scan
