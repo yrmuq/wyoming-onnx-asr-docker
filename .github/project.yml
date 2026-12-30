@@ -1,0 +1,40 @@
+profile: docker
+name: wyoming-onnx-asr-docker
+id: yrmuq.wyoming-onnx-asr-docker
+ecosystem: docker
+architectures: [x86_64, aarch64]
+formats: [docker]
+versions: [VERSION]
+version_status: true
+inputs:
+  - Dockerfile
+  - .dockerignore
+  - docker-compose.yml
+  - requirements.txt
+  - LICENSE
+  - wyoming_asr/__init__.py
+  - wyoming_asr/__main__.py
+  - wyoming_asr/gigaam.py
+  - wyoming_asr/health.py
+  - wyoming_asr/server.py
+  - wyoming_asr/settings.py
+  - wyoming_asr/weights.json
+  - tests/test_service.py
+  - tests/home_assistant.py
+  - packaging/smoke.sh
+  - packaging/probe.sh
+commands:
+  check: >-
+    bash -n packaging/smoke.sh &&
+    bash -n packaging/probe.sh &&
+    COMPOSE_DISABLE_ENV_FILE=1 docker compose --env-file /dev/null -f docker-compose.yml config -q
+  test: bash packaging/smoke.sh "$IMAGE"
+docker:
+  refresh_stage: packages
+  record_packages: true
+  channel_title: true
+  image_evidence: true
+  probe: packaging/probe.sh
+  license: GPL-3.0-only
+  variants:
+    default: Dockerfile

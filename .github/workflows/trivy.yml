@@ -12,6 +12,8 @@ on:
         description: Enforce the stable release gate against the current dev head
         type: boolean
         default: true
+  schedule:
+    - cron: "0 9 * * 5"
   workflow_call:
 
 permissions:
@@ -30,3 +32,33 @@ jobs:
       source: ${{ inputs.source_sha || github.sha }}
       revision: main
       version: scan
+  sarif:
+    if: github.event_name == 'schedule' && always()
+    needs: trivy
+    permissions:
+      contents: read
+      actions: read
+      security-events: write
+    uses: yrmuq/.github/.github/workflows/sarif.yml@main
+  sarif_amd64:
+    if: github.event_name == 'schedule' && needs.images.result == 'success'
+    needs: images
+    permissions:
+      contents: read
+      actions: read
+      security-events: write
+    uses: yrmuq/.github/.github/workflows/sarif.yml@main
+    with:
+      artifact: trivy-default-amd64
+      category: trivy-amd64
+  sarif_arm64:
+    if: github.event_name == 'schedule' && needs.images.result == 'success'
+    needs: images
+    permissions:
+      contents: read
+      actions: read
+      security-events: write
+    uses: yrmuq/.github/.github/workflows/sarif.yml@main
+    with:
+      artifact: trivy-default-arm64
+      category: trivy-arm64

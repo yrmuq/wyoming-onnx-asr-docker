@@ -1,0 +1,7 @@
+*.[eE][nN][vV]*
+__pycache__/
+*.pyc
+/data/
+*.onnx
+*.wav
+.venv/

@@ -1,0 +1,9 @@
+**
+!Dockerfile
+!requirements.txt
+!VERSION
+!LICENSE
+!wyoming_asr/
+!wyoming_asr/*.py
+!wyoming_asr/weights.json
+**/*.[eE][nN][vV]*

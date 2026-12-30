@@ -1,0 +1,20 @@
+services:
+  asr:
+    image: ghcr.io/yrmuq/wyoming-onnx-asr-docker:${APP_TAG:-latest}
+    restart: unless-stopped
+    ports:
+      - "10305:10305"
+    environment:
+      MODEL: gigaam-v4-ctc
+      QUANTIZATION: int8
+      THREADS: "2"
+      LANGUAGE: ru
+      LOG_LEVEL: info
+      OFFLINE: "false"
+    volumes:
+      - models:/data
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+volumes:
+  models:
